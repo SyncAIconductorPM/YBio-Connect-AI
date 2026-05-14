@@ -1,0 +1,65 @@
+{
+  "name": "connect-ai-extension",
+  "displayName": "Connect AI: Autonomous Collaborative Agent",
+  "description": "Local AI Agent with GraphRAG and Org-Chart support",
+  "version": "0.1.0",
+  "publisher": "connect-ai",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "connect-ai-explorer",
+          "title": "Connect AI",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "connect-ai-explorer": [
+        {
+          "type": "webview",
+          "id": "connectAi.dashboardView",
+          "name": "Dashboard"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "connectAi.openDashboard",
+        "title": "Connect AI: Open Dashboard"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build:extension",
+    "build:extension": "tsc -p ./tsconfig.extension.json",
+    "build:webview": "next build",
+    "dev": "next dev",
+    "build": "npm run build:webview && npm run build:extension",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "16.2.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/vscode": "^1.120.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "typescript": "^5"
+  }
+}
